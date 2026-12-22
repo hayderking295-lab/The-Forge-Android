@@ -14,7 +14,6 @@ jobs:
         run: |
           cd src
           find Examples_3 -maxdepth 3 -iname '*android*' || true
-          mkdir -p Common_3/OS/Android/Packaging/.agde
           cat << 'EOF' > Common_3/OS/Android/Packaging/.agde/agde.gradle
           // Placeholder shim for CI when AGDE plugin file is absent
           EOF
