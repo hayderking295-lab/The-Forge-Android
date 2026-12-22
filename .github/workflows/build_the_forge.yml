@@ -18,8 +18,7 @@ jobs:
           GRADLE_DIR=$(find . -name "build.gradle" -o -name "build.gradle.kts" | grep -i android | head -n 1 | xargs dirname)
           echo "Found Official Android Project at: $GRADLE_DIR"
           cd "$GRADLE_DIR"
-          chmod +x gradlew || gradle wrapper
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          gradle assembleRelease --no-daemon --stacktrace
       - name: Upload The Forge APK
         uses: actions/upload-artifact@v4
         with:
