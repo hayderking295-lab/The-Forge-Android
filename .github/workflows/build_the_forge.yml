@@ -1,0 +1,26 @@
+name: Build The Forge Android APK
+on: [push, workflow_dispatch]
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone Official The-Forge Directly on GitHub Cloud
+        run: git clone --depth 1 https://github.com/ConfettiFX/The-Forge.git src
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Build Official Android Gradle Project
+        run: |
+          cd src
+          GRADLE_DIR=$(find . -name "build.gradle" -o -name "build.gradle.kts" | grep -i android | head -n 1 | xargs dirname)
+          echo "Found Official Android Project at: $GRADLE_DIR"
+          cd "$GRADLE_DIR"
+          chmod +x gradlew || gradle wrapper
+          ./gradlew assembleRelease --no-daemon --stacktrace
+      - name: Upload The Forge APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: The-Forge-AAA-Android-APK
+          path: "src/**/*.apk"
