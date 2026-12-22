@@ -10,10 +10,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
-      - name: Build Official Android Gradle Project
+      - name: Inspect & Build Official Android Gradle Project
         run: |
           cd src
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          find . -maxdepth 4 -iname "*android*" -o -iname "build.gradle*"
           GRADLE_DIR=$(find . -name "build.gradle" -o -name "build.gradle.kts" | grep -i android | head -n 1 | xargs dirname)
           echo "Found Official Android Project at: $GRADLE_DIR"
           cd "$GRADLE_DIR"
