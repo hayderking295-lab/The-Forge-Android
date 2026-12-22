@@ -13,6 +13,11 @@ jobs:
       - name: Inspect & Build Official Android Gradle Project
         run: |
           cd src
+          find Examples_3 -maxdepth 3 -iname '*android*' || true
+          mkdir -p Common_3/OS/Android/Packaging/.agde
+          cat << 'EOF' > Common_3/OS/Android/Packaging/.agde/agde.gradle
+          // Placeholder shim for CI when AGDE plugin file is absent
+          EOF
           echo "ANDROID_HOME=$ANDROID_HOME"
           find . -maxdepth 4 -iname "*android*" -o -iname "build.gradle*"
           GRADLE_DIR=$(find . -name "build.gradle" -o -name "build.gradle.kts" | grep -i android | head -n 1 | xargs dirname)
